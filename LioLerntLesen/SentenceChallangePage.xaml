@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LioLerntLesen.SentenceChallangePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:LioLerntLesen.Controls"
+    xmlns:models="clr-namespace:LioLerntLesen.Models"
+    xmlns:vm="clr-namespace:LioLerntLesen.ViewModels"
+    x:DataType="vm:WordChallangeViewModel">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <controls:NavigationBar />
+        <Grid Grid.Row="1">
+            <Image Aspect="Fill" Source="emptybackground.png" />
+            <Grid RowDefinitions="100,*,*,200">
+                <Label
+                    Grid.Row="2"
+                    FontFamily="MinecraftStandard"
+                    FontSize="24"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    IsVisible="{Binding ShowFinalResults, Converter={StaticResource BoolInvertedConverter}}"
+                    LineBreakMode="WordWrap"
+                    Text="{Binding CurrentWord}"
+                    TextColor="White" />
+                <controls:StarRatingView
+                    Grid.Row="2"
+                    HorizontalOptions="Center"
+                    IsVisible="{Binding ShowFinalResults}"
+                    RootHeightRequest="150"
+                    RootWidthRequest="300"
+                    StarCount="{Binding StarCount}"
+                    StarImageSize="48" />
+                <Image
+                    Grid.Row="1"
+                    IsVisible="{Binding ShowCryEmote}"
+                    Source="cry.png" />
+                <Image
+                    Grid.Row="1"
+                    IsVisible="{Binding ShowFacePalmEmote}"
+                    Source="facepalm.png" />
+                <Image
+                    Grid.Row="1"
+                    IsVisible="{Binding ShowSplonkyEmote}"
+                    Source="splonky.png" />
+                <Image
+                    Grid.Row="1"
+                    IsVisible="{Binding ShowHandsUpEmote}"
+                    Source="handsup.png" />
+                <Image
+                    Grid.Row="1"
+                    IsVisible="{Binding ShowSuccessEmote}"
+                    Source="success_lio.png" />
+                <Image
+                    Grid.Row="1"
+                    IsVisible="{Binding ShowFailEmote}"
+                    Source="fail.png" />
+
+                <controls:DefaultEffectButton
+                    Grid.Row="3"
+                    BorderHeightRequest="80"
+                    ButtonText="Start"
+                    Command="{Binding StartListeningCommand}"
+                    HorizontalOptions="Center"
+                    IsVisible="{Binding ShowFinalResults, Converter={StaticResource BoolInvertedConverter}}"
+                    LabelFontSize="18"
+                    VerticalOptions="Center"
+                    WidthRequest="250" />
+                <controls:DefaultEffectButton
+                    Grid.Row="3"
+                    BorderHeightRequest="80"
+                    ButtonText="Fertig"
+                    Command="{Binding GoBackCommand}"
+                    IsVisible="{Binding ShowFinalResults}"
+                    LabelFontSize="18"
+                    WidthRequest="250" />
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

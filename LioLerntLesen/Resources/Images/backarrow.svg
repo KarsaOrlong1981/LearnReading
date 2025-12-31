@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg
+    width="256"
+    height="64"
+    viewBox="0 0 256 64"
+    xmlns="http://www.w3.org/2000/svg"
+    version="1.1">
+
+	<!-- Transparenter Hintergrund -->
+	<rect x="0" y="0" width="256" height="64" fill="none"/>
+
+	<!-- Holz-Block-Hintergrund -->
+	<rect
+	  x="4"
+	  y="8"
+	  width="248"
+	  height="48"
+	  rx="4"
+	  ry="4"
+	  fill="#8b5a2b"
+	  stroke="#623a1b"
+	  stroke-width="4"/>
+
+	<!-- „Pixel“-Streifen für Holzstruktur -->
+	<rect x="8"  y="16" width="60" height="4" fill="#a86b32" />
+	<rect x="40" y="26" width="70" height="4" fill="#a86b32" />
+	<rect x="20" y="36" width="80" height="4" fill="#a86b32" />
+
+	<rect x="140" y="18" width="80" height="4" fill="#a86b32" />
+	<rect x="160" y="30" width="60" height="4" fill="#a86b32" />
+	<rect x="130" y="40" width="70" height="4" fill="#a86b32" />
+
+	<!-- Linker „Back“-Pfeil im Blockstil -->
+	<polygon
+	  points="20,32 40,16 40,24 64,24 64,40 40,40 40,48"
+	  fill="#6f3f1c"
+	  stroke="#4b2811"
+	  stroke-width="3"
+	  stroke-linejoin="miter" />
+
+	<!-- Text „Zurück“ (zentriert) -->
+	<text
+	  x="150"
+	  y="38"
+	  text-anchor="middle"
+	  font-family="Minecraft, Minecraftia, monospace"
+	  font-size="22"
+	  fill="#f5e0b8"
+	  stroke="#3b2610"
+	  stroke-width="1.2"
+	  paint-order="stroke">
+		Zurück
+	</text>
+</svg>
